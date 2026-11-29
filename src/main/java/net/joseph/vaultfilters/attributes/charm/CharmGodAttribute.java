@@ -23,7 +23,13 @@ public class CharmGodAttribute extends StringAttribute {
                 return null;
             }
 
-            String tooltip = ((CharmEffect.Config) CharmItem.getCharm(itemStack).get().getCharmConfig().getConfig()).getAttribute().getReader().getModifierName();
+            // Charm or its config entry can be missing if the server's charm config changed
+            CharmEffect<?> charm = CharmItem.getCharm(itemStack).orElse(null);
+            if (charm == null || charm.getCharmConfig() == null) {
+                return null;
+            }
+
+            String tooltip = ((CharmEffect.Config) charm.getCharmConfig().getConfig()).getAttribute().getReader().getModifierName();
             if (tooltip.contains("Velara")) {
                 return "Velara";
             } else if (tooltip.contains("Idona")) {

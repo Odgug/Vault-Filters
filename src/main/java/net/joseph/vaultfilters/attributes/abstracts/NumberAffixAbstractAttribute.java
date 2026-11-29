@@ -52,7 +52,9 @@ public abstract class NumberAffixAbstractAttribute extends AffixAttribute {
     @Override
     public boolean checkModifier(VaultGearModifier<?> modifier) {
         Number level = getLevel(modifier);
-        return this.level.getClass().isInstance(level)
+        // A saved filter without a _level tag reads back with a null level
+        return this.level != null
+            && this.level.getClass().isInstance(level)
             && level.floatValue() >= this.level.floatValue()
             && this.name.equals(getName(modifier));
     }

@@ -38,6 +38,10 @@ public class MaxLegendaryAttribute extends BooleanAttribute {
                 if (group != null) {
                     WeightedList<VaultGearTierConfig.ModifierOutcome<?>> replacementTiers = new WeightedList<>();
                     VaultGearTierConfig.ModifierTier<?> tier = group.getModifierForTier(modifier.getRolledTier());
+                    // Rolled tier is missing from the server's gear config (config changed since the item rolled)
+                    if (tier == null) {
+                        return null;
+                    }
                     replacementTiers.add(new VaultGearTierConfig.ModifierOutcome<>((VaultGearTierConfig.ModifierTier<?>)tier, group), tier.getWeight());
 
 //                    group.getModifiersForLevel(itemLevel)
