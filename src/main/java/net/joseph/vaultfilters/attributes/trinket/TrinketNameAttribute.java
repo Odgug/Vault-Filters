@@ -23,6 +23,10 @@ public class TrinketNameAttribute extends StringAttribute {
         Optional<TrinketEffect<?>> trinket = TrinketItem.getTrinket(itemStack);
         if (trinket.isPresent()) {
             TrinketConfig.Trinket cfg = trinket.get().getTrinketConfig();
+            // Missing if the trinket was removed from the server's trinket config
+            if (cfg == null) {
+                return null;
+            }
             TextComponent cmp = new TextComponent(cfg.getName());
             return cmp.getString();
         }

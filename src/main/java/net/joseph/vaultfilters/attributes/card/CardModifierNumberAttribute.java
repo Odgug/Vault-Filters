@@ -41,6 +41,10 @@ public class CardModifierNumberAttribute extends ModifierAttribute {
         }
 
         CardEntry entry = entries.get(0);
+        if (entry == null) {
+            return null;
+        }
+
         CardModifier<?> modifier = entry.getModifier();
         if (modifier == null) {
             return null;
